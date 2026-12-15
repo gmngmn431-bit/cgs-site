@@ -99,7 +99,6 @@ const TEXT_AR={
 "Sécurité, gardiennage et télésurveillance à Casablanca.":"الأمن والحراسة والمراقبة عن بُعد في الدار البيضاء.",
 "Services":"الخدمات",
 "C.G.S — Chafik Groups Service · Casablanca, Maroc":"C.G.S — Chafik Groups Service · الدار البيضاء، المغرب",
-"Visuels publicitaires illustratifs, certains générés par IA.":"صور إعلانية توضيحية، بعضها مولّد بالذكاء الاصطناعي.",
 "Appeler":"اتصال"};
 const ATTR_AR={
 "Navigation principale":"التنقل الرئيسي","Pied de page":"تذييل الصفحة","Actions rapides":"إجراءات سريعة",

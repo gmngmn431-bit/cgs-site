@@ -227,3 +227,9 @@ html[dir="rtl"] .fab-stack{left:auto;right:14px}
  .fab-stack{gap:8px;left:12px}.fab-stack a,.fab-stack button{width:44px;height:44px}
  html[dir="rtl"] .fab-stack{left:auto;right:12px}
 }
+
+/* transparent logo — no white box */
+.brand img{background:transparent}
+.foot-brand{background:transparent;border-radius:0;padding:0}
+.foot-brand .brand-text{color:#fff}
+.foot-brand .brand-text small{color:var(--red-bright,#ff5c6e)}
