@@ -128,3 +128,24 @@ padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#14161af2;
 .mobile-cta .cta-quote{background:var(--red);color:#fff}
 .wa-float{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
+
+/* mobile compact — retour capture 2026-12-15 */
+@media(max-width:760px){
+body{font-size:14.5px;line-height:1.55}
+h1,.h1{font-size:32px;line-height:1.08;margin-bottom:12px}
+h2{font-size:24px;line-height:1.18;margin-bottom:10px}
+h3{font-size:17px}
+.eyebrow{font-size:10px;letter-spacing:2px;margin-bottom:8px}
+.lead,.hero-copy .lead{font-size:15px}
+.nav{min-height:60px}.brand img{width:88px}
+.slide{min-height:64vh}.hero-copy{padding-top:40px;padding-bottom:72px}
+.section{padding:42px 0}.detail{padding:40px 0}.split{gap:24px}
+.detail-media img,.about-media img,.recruit .about-media img{height:220px}
+.benefits{gap:9px;margin:16px 0}.benefits li{padding-left:32px}
+.benefits li:before{width:20px;height:20px;font-size:11px;top:1px}
+.card{min-height:0}.card-body{padding:20px}.card h3{font-size:19px}
+.form{padding:22px 18px}.form h3{font-size:23px}
+.wa-float{width:48px;height:48px;padding:0;justify-content:center;right:14px;bottom:calc(88px + env(safe-area-inset-bottom))}
+.wa-float svg{width:24px;height:24px}
+.mobile-cta a{min-height:46px;font-size:14px}
+}
