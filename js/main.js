@@ -192,22 +192,26 @@ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.g
 /* reveal */
 const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{threshold:.04,rootMargin:'0px 0px 60px 0px'});
 function observeReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>ro.observe(el))}
-/* hero slider */
+/* hero slider: autoplay by default; only the pause button stops it.
+   Touching/scrolling/tapping the hero (or a dot) must never pause it
+   permanently — on phones any scroll starting on the hero used to kill
+   the slideshow for the rest of the visit. */
 const slides=[...document.querySelectorAll('.slide')],dotsBox=document.querySelector('.dots');
-let cur=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-slides.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{show(i);paused=true;syncPause();restart()};dotsBox.appendChild(b)});
+let cur=0,timer=null,paused=false;
+slides.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{show(i);restart()};dotsBox.appendChild(b)});
 const dots=[...dotsBox.children];
 function show(i){cur=i;slides.forEach((s,j)=>s.classList.toggle('active',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
-function restart(){clearInterval(timer);if(!paused)timer=setInterval(()=>show((cur+1)%slides.length),4000)}
+function restart(){clearTimeout(timer);timer=null;
+ if(paused||slides.length<2)return;
+ timer=setTimeout(()=>{show((cur+1)%slides.length);restart()},4000)}
 const pauseBtn=document.getElementById('pauseBtn');
 function syncPause(){pauseBtn.textContent=paused?UI[lang].play:UI[lang].pause;pauseBtn.setAttribute('aria-label',paused?UI[lang].playLabel:UI[lang].pauseLabel)}
 pauseBtn.onclick=()=>{paused=!paused;syncPause();restart()};
-/* pause autoplay on user interaction with the hero */
-const heroEl=document.querySelector('.hero');
-['pointerdown','touchstart','focusin'].forEach(ev=>heroEl.addEventListener(ev,e=>{
- if(e.target===pauseBtn)return;
- if(!paused){paused=true;syncPause();restart()}
-},{passive:true}));
+/* Mobile browsers throttle/suspend timers in background tabs and on
+   bfcache restore; re-arm the 4s timer when the page becomes visible
+   again so the slideshow never stays frozen after returning. */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)restart()});
+addEventListener('pageshow',restart);
 /* language */
 function applyLang(next){
  lang=next==='ar'?'ar':'fr';
@@ -248,3 +252,5 @@ open('https://wa.me/212661342263?text='+encodeURIComponent(message()),'_blank','
 status.textContent=UI[lang].waStatus};
 document.getElementById('year').textContent=new Date().getFullYear();
 applyLang(lang);show(0);restart();
+
+const fabTop=document.querySelector('.fab-top');addEventListener('scroll',()=>fabTop.classList.toggle('show',scrollY>500),{passive:true});fabTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
