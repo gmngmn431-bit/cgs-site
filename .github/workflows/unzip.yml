@@ -1,0 +1,20 @@
+name: Extract site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to root
+        run: |
+          mkdir -p /tmp/site && unzip -o cgs-site.zip -d /tmp/site
+          if [ $(find /tmp/site -mindepth 1 -maxdepth 1 | wc -l) -eq 1 ] && [ -d "$(find /tmp/site -mindepth 1 -maxdepth 1)" ]; then SRC="$(find /tmp/site -mindepth 1 -maxdepth 1)"; else SRC=/tmp/site; fi
+          cp -a "$SRC"/. .
+          rm -f cgs-site.zip .github/workflows/unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract site files" || echo "nothing to commit"
+          git push
